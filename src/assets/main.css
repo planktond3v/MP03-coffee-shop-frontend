@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-bg text-slate-100 font-body antialiased;
+  }
+  body {
+    @apply min-h-screen bg-bg;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#00e5ff, #7b2fff);
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  .neon-border {
+    @apply border border-cyber-cyan/40 shadow-neon;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink bg-clip-text text-transparent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-cyber-cyan to-cyber-purple text-bg font-semibold hover:shadow-neon hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 text-slate-200 hover:border-cyber-cyan/60 hover:text-cyber-cyan;
+  }
+  .btn-danger {
+    @apply btn border border-cyber-pink/50 text-cyber-pink hover:bg-cyber-pink/10;
+  }
+  .input {
+    @apply w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyber-cyan focus:shadow-neon transition;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-neon hover:border-cyber-cyan/50;
+  }
+  .mono {
+    @apply font-mono;
+  }
+}
+
+/* Cyber grid overlay */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Shimmer skeleton */
+.shimmer {
+  background: linear-gradient(90deg, #0f1220 25%, #1a1f35 50%, #0f1220 75%);
+  background-size: 1000px 100%;
+}
